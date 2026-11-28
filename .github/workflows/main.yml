@@ -10,7 +10,7 @@ jobs:
           brew install tailscale
           sudo tailscaled &
           sleep 5
-          sudo tailscale up --authkey=tskey-auth-kMaeJyodhN11CNTRL-DyGLXzu9jYXbRyL5EudVZX3a7uyjS4xj --hostname=github-mac
+          sudo tailscale up --authkey=tskey-auth-k92TSTTbEc11CNTRL-4u6dhDu76ZCCcncX4FQfYCT4nNHhzrCsT --hostname=github-mac
 
       - name: Ekrani Uyanik Tut ve Paylasimi Ac
         run: |
