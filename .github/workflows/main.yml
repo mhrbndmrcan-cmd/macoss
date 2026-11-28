@@ -5,12 +5,12 @@ jobs:
   macos-vnc:
     runs-on: macos-latest
     steps:
-      - name: Tailscale Kurulumu
+      - name: Tailscale Kurulumu ve Baglantisi
         run: |
           brew install tailscale
           sudo tailscaled &
           sleep 5
-          sudo tailscale up --authkey=BURAYA_TAILSCALE_ANAHTARINIZI_YAPISTIRIN --hostname=github-mac
+          sudo tailscale up --authkey=tskey-auth-kMaeJyodhN11CNTRL-DyGLXzu9jYXbRyL5EudVZX3a7uyjS4xj --hostname=github-mac
 
       - name: Ekran Paylasimini Ac
         run: |
@@ -18,7 +18,7 @@ jobs:
           sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -activate -configure -access -on -users vncuser -privs -all -restart -agent -menu
           sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -configure -clientopts -setvnclegacy -vnclegacy yes -setvncpw -vncpw 123456
 
-      - name: IP Adresini Goster
+      - name: VNC IP Adresini Goster
         run: |
           echo "=========================================="
           echo "VNC IP ADRESINIZ:"
