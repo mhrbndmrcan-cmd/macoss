@@ -10,7 +10,7 @@ jobs:
           brew install tailscale
           sudo tailscaled &
           sleep 5
-          sudo tailscale up --authkey=tskey-auth-k92TSTTbEc11CNTRL-4u6dhDu76ZCCcncX4FQfYCT4nNHhzrCsT --hostname=github-mac
+          sudo tailscale up --authkey=tskey-auth-krnLK879bA21CNTRL-N2Q4v9WNqGECQP5JmqfQGE5ja6rqigsj --hostname=github-mac
 
       - name: Sanal Monitor (DeskPad) Kur ve Baslat
         run: |
