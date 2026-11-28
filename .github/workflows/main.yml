@@ -1,4 +1,4 @@
-name: macOS VNC Baglantisi (Sanal Ekranli)
+name: macOS VNC Baglantisi
 on: [workflow_dispatch]
 
 jobs:
@@ -12,17 +12,17 @@ jobs:
           sleep 5
           sudo tailscale up --authkey=tskey-auth-krnLK879bA21CNTRL-N2Q4v9WNqGECQP5JmqfQGE5ja6rqigsj --hostname=github-mac
 
-      - name: Sanal Monitor (DeskPad) Kur ve Baslat
+      - name: Sanal Monitoru Engellemeden Baslat
         run: |
           brew install --cask deskpad
-          open /Applications/DeskPad.app || true
-          sleep 5
+          sudo xattr -cr /Applications/DeskPad.app
+          open -g /Applications/DeskPad.app &
+          sleep 3
 
       - name: Ekran Paylasimini Ac
         run: |
           nohup caffeinate -d -i -m -u >/dev/null 2>&1 &
-          sudo sysadminctl -addUser vncuser -fullName "VNC User" -password 123456 -admin
-          sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -activate -configure -access -on -users vncuser,runner -privs -all -restart -agent -menu
+          sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -activate -configure -access -on -users runner -privs -all -restart -agent -menu
           sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -configure -clientopts -setvnclegacy -vnclegacy yes -setvncpw -vncpw 123456
 
       - name: VNC IP Adresini Goster
@@ -30,6 +30,6 @@ jobs:
           echo "=========================================="
           echo "VNC IP ADRESINIZ:"
           tailscale ip -4
-          echo "Kullanici Adi: vncuser | Sifre: 123456"
+          echo "Sadece Sifre: 123456"
           echo "=========================================="
           sleep 7200
