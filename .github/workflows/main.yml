@@ -15,8 +15,8 @@ jobs:
       - name: Sanal Monitor (DeskPad) Kur ve Baslat
         run: |
           brew install --cask deskpad
-          open -a DeskPad
-          sleep 3
+          open /Applications/DeskPad.app || true
+          sleep 5
 
       - name: Ekran Paylasimini Ac
         run: |
