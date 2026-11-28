@@ -1,29 +1,28 @@
-name: macOS VNC Baglantisi
+name: macOS VNC Baglantisi (Tailscale)
 on: [workflow_dispatch]
 
 jobs:
   macos-vnc:
     runs-on: macos-latest
     steps:
-      - name: ngrok Kurulumu ve Token Tanımlama
+      - name: Tailscale Kurulumu
         run: |
-          brew install ngrok
-          ngrok config add-authtoken 38UJJvFiVBOCTRORg901Afo8nY8_PWWB7Z8AkD5L95NW9PuM
+          brew install tailscale
+          sudo tailscaled &
+          sleep 5
+          sudo tailscale up --authkey=BURAYA_TAILSCALE_ANAHTARINIZI_YAPISTIRIN --hostname=github-mac
 
-      - name: Yeni Kullanici Olustur ve Ekran Paylasimini Ac
+      - name: Ekran Paylasimini Ac
         run: |
           sudo sysadminctl -addUser vncuser -fullName "VNC User" -password 123456 -admin
           sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -activate -configure -access -on -users vncuser -privs -all -restart -agent -menu
           sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -configure -clientopts -setvnclegacy -vnclegacy yes -setvncpw -vncpw 123456
 
-      - name: Baglanti Adresini Olustur
+      - name: IP Adresini Goster
         run: |
-          ngrok tcp 5900 --log=stdout > ngrok.log &
-          sleep 5
           echo "=========================================="
-          echo "VNC ADRESINIZ:"
-          curl -s http://127.0.0 | grep -o 'tcp://[^"]*'
-          echo "Kullanici Adi: vncuser"
-          echo "Sifre: 123456"
+          echo "VNC IP ADRESINIZ:"
+          tailscale ip -4
+          echo "Kullanici Adi: vncuser | Sifre: 123456"
           echo "=========================================="
           sleep 7200
