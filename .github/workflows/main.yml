@@ -10,14 +10,16 @@ jobs:
           brew install tailscale
           sudo tailscaled &
           sleep 5
-          sudo tailscale up --authkey=tskey-auth-krnLK879bA21CNTRL-N2Q4v9WNqGECQP5JmqfQGE5ja6rqigsj --hostname=github-mac
+          sudo tailscale up --authkey=YENI_REUSABLE_TAILSCALE_ANAHTARINIZ --hostname=github-mac
 
-      - name: Sanal Monitoru Engellemeden Baslat
+      - name: Sanal Ekran Surucusu ve Cozunurluk
         run: |
-          brew install --cask deskpad
-          sudo xattr -cr /Applications/DeskPad.app
-          open -g /Applications/DeskPad.app &
-          sleep 3
+          brew install --cask betterdisplay
+          brew install displayplacer
+          sudo xattr -cr /Applications/BetterDisplay.app
+          open -g /Applications/BetterDisplay.app &
+          sleep 5
+          displayplacer list || true
 
       - name: Ekran Paylasimini Ac
         run: |
@@ -30,6 +32,6 @@ jobs:
           echo "=========================================="
           echo "VNC IP ADRESINIZ:"
           tailscale ip -4
-          echo "Sadece Sifre: 123456"
+          echo "Sifre: 123456"
           echo "=========================================="
           sleep 7200
