@@ -10,7 +10,7 @@ jobs:
           brew install tailscale
           sudo tailscaled &
           sleep 5
-          sudo tailscale up --authkey=YENI_REUSABLE_TAILSCALE_ANAHTARINIZ --hostname=github-mac
+          sudo tailscale up --authkey=tskey-auth-kjw3yMPx2W11CNTRL-6WKH2JjGzZJUYY8qwDciaJRsdqGghJgEa --hostname=github-mac
 
       - name: Sanal Ekran Surucusu ve Cozunurluk
         run: |
