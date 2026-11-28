@@ -10,20 +10,20 @@ jobs:
           brew install ngrok
           ngrok config add-authtoken 38UJJvFiVBOCTRORg901Afo8nY8_PWWB7Z8AkD5L95NW9PuM
 
-      - name: Ekran Paylaşımını Aktifleştirme
+      - name: Yeni Kullanici Olustur ve Ekran Paylasimini Ac
         run: |
-          sudo dscl . -passwd /Users/runner 123456
-          sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -activate -configure -access -on -users runner -privs -all -restart -agent -menu
+          sudo sysadminctl -addUser vncuser -fullName "VNC User" -password 123456 -admin
+          sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -activate -configure -access -on -users vncuser -privs -all -restart -agent -menu
           sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -configure -clientopts -setvnclegacy -vnclegacy yes -setvncpw -vncpw 123456
 
-      - name: Bağlantı Adresini Oluşturma
+      - name: Baglanti Adresini Olustur
         run: |
           ngrok tcp 5900 --log=stdout > ngrok.log &
           sleep 5
           echo "=========================================="
           echo "VNC ADRESINIZ:"
           curl -s http://127.0.0 | grep -o 'tcp://[^"]*'
-          echo "Kullanici Adi: runner"
+          echo "Kullanici Adi: vncuser"
           echo "Sifre: 123456"
           echo "=========================================="
           sleep 7200
