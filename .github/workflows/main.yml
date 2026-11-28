@@ -1,25 +1,23 @@
-name: macOS VNC Baglantisi
+name: macOS 14 VNC Baglantisi
 on: [workflow_dispatch]
 
 jobs:
   macos-vnc:
-    runs-on: macos-latest
+    runs-on: macos-14
     steps:
       - name: Tailscale Kurulumu ve Baglantisi
         run: |
           brew install tailscale
           sudo tailscaled &
           sleep 5
-          sudo tailscale up --authkey=tskey-auth-kjw3yMPx2W11CNTRL-6WKH2JjGzZJUYY8qwDciaJRsdqGghJgEa --hostname=github-mac
+          sudo tailscale up --authkey=BURAYA_REUSABLE_TAILSCALE_ANAHTARINIZ --hostname=github-mac14
 
-      - name: Sanal Ekran Surucusu ve Cozunurluk
+      - name: Sanal Monitoru Baslat
         run: |
-          brew install --cask betterdisplay
-          brew install displayplacer
-          sudo xattr -cr /Applications/BetterDisplay.app
-          open -g /Applications/BetterDisplay.app &
-          sleep 5
-          displayplacer list || true
+          brew install --cask deskpad
+          sudo xattr -cr /Applications/DeskPad.app
+          open -g /Applications/DeskPad.app &
+          sleep 3
 
       - name: Ekran Paylasimini Ac
         run: |
